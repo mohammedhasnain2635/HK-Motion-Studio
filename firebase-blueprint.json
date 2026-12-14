@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated studio user profile scoped strictly to the owning Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "Creator display name (1 to 80 characters)." },
+        "phoneNumber": { "type": "string", "description": "Optional verified E.164 phone number." },
+        "email": { "type": "string", "description": "Optional linked Google account email." },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL." },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi", "ur"], "description": "UI language preference." },
+        "linkedProviders": { "type": "array", "description": "List of linked auth provider IDs (max 5)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["uid", "displayName", "preferredLanguage", "linkedProviders", "createdAt", "updatedAt"]
+    },
+    "ProjectBackup": {
+      "title": "ProjectBackup",
+      "description": "Explicit user-triggered cloud backup of project timeline metadata (no personal video bytes).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owning Firebase Auth UID." },
+        "localProjectId": { "type": "string", "description": "Local Room project UUID." },
+        "title": { "type": "string", "description": "Project title (1 to 100 characters)." },
+        "aspectRatio": { "type": "string", "enum": ["9:16", "16:9", "1:1", "4:5"], "description": "Project canvas aspect ratio." },
+        "durationMs": { "type": "integer", "description": "Total timeline duration in milliseconds." },
+        "clipCount": { "type": "integer", "description": "Number of timeline clips." },
+        "timelineSnapshotJson": { "type": "string", "description": "Serialized non-destructive timeline snapshot." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "localProjectId", "title", "aspectRatio", "durationMs", "clipCount", "timelineSnapshotJson", "createdAt", "updatedAt"]
+    },
+    "StudioCatalogItem": {
+      "title": "StudioCatalogItem",
+      "description": "Read-only cloud catalog descriptor for templates, fonts, and royalty-free audio packs.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["template", "audio", "font"], "description": "Asset category." },
+        "title": { "type": "string", "description": "Asset display title." },
+        "subtitle": { "type": "string", "description": "Short metadata subtitle." },
+        "published": { "type": "boolean", "description": "Whether the catalog entry is published." }
+      },
+      "required": ["category", "title", "published"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document isolated per authenticated UID."
+    },
+    "/users/{userId}/projectBackups/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectBackup" },
+      "description": "Per-user cloud backups of non-destructive timeline metadata."
+    },
+    "/studioCatalog/{assetId}": {
+      "schema": { "$ref": "#/entities/StudioCatalogItem" },
+      "description": "Authenticated read-only catalog of published studio assets."
+    }
+  }
+}

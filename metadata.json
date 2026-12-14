@@ -1,0 +1,6 @@
+{
+  "name": "HK Motion Studio",
+  "description": "Professional Android mobile video editor with non-destructive multi-track timeline, Media3 preview and MP4 export, Phone OTP and Google Sign-In, and English, Hindi, and Urdu UI support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
